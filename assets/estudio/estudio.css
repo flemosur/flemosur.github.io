@@ -297,6 +297,7 @@ html:not(.js) .cta-line > span, .cta:hover .cta-line > span { --fill: 100%; }
 		transform: translate3d(var(--cx, -100px), var(--cy, -100px), 0);
 		transition: width .35s var(--ease), height .35s var(--ease), margin .35s var(--ease);
 	}
+	.cursor:not(.on) { opacity: 0; }
 	.cursor span { opacity: 0; font-size: 10px; transition: opacity .2s; }
 	.cursor.big { width: 76px; height: 76px; margin: -38px 0 0 -38px; }
 	.cursor.big span { opacity: 1; }

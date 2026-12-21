@@ -4,6 +4,10 @@
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+	// Años de experiencia, calculados desde 2006 para que no queden desactualizados
+	var years = new Date().getFullYear() - 2006;
+	document.querySelectorAll('[data-years]').forEach(function (el) { el.textContent = years; });
+
 	// Entrada del hero
 	requestAnimationFrame(function () { requestAnimationFrame(function () { doc.classList.add('loaded'); }); });
 
@@ -107,6 +111,7 @@
 	if (finePointer) {
 		window.addEventListener('pointermove', function (e) {
 			tx = e.clientX; ty = e.clientY;
+			cursor.classList.add('on');
 			cursor.style.setProperty('--cx', tx + 'px');
 			cursor.style.setProperty('--cy', ty + 'px');
 			if (!raf) raf = requestAnimationFrame(follow);
@@ -129,7 +134,7 @@
 		});
 		document.querySelectorAll('.case-head, .gallery a, .cta').forEach(function (el) {
 			el.addEventListener('pointerenter', function () {
-				cursor.querySelector('span').textContent = el.matches('.case-head') ? (el.parentElement.classList.contains('open') ? 'Cerrar' : 'Abrir') : el.matches('.cta') ? 'Llamar' : 'Ver';
+				cursor.querySelector('span').textContent = el.matches('.case-head') ? (el.parentElement.classList.contains('open') ? 'Cerrar' : 'Abrir') : el.matches('.cta') ? 'Escribir' : 'Ver';
 				cursor.classList.add('big');
 			});
 			el.addEventListener('pointerleave', function () { cursor.classList.remove('big'); });
