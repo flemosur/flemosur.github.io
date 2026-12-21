@@ -127,7 +127,7 @@
 		document.querySelectorAll('.case').forEach(function (c) {
 			var head = c.querySelector('.case-head');
 			head.addEventListener('pointerenter', function () {
-				if (c.classList.contains('open')) return;
+				if (c.classList.contains('open') || !c.dataset.preview) return;
 				pimg.src = c.dataset.preview; preview.classList.add('show');
 			});
 			head.addEventListener('pointerleave', hidePreview);
